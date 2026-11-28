@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeDrill — AP CS Practice</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9881;</text></svg>">
+</head>
+<body>
+
+<div id="auth" class="auth" hidden></div>
+
+<div id="boot" class="boot" hidden>
+  <div class="boot-mark"></div>
+  <p>Loading problem bank…</p>
+</div>
+
+<div id="shell" class="shell" hidden>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div class="brand-text">
+        <strong>CodeDrill</strong>
+        <span id="brandCount">— problems</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-item is-active" data-view="dash">
+        <svg viewBox="0 0 24 24"><path d="M4 13h6V4H4v9zm0 7h6v-5H4v5zm10 0h6V11h-6v9zm0-16v5h6V4h-6z"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-view="practice">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5z"/></svg>
+        <span>Practice</span>
+      </button>
+      <button class="nav-item" data-view="browse">
+        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+        <span>Browse</span>
+      </button>
+      <button class="nav-item" data-view="exam">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.6V6h-2v7.4l5.2 3.1 1-1.7-4.2-2.2z"/></svg>
+        <span>Exam mode</span>
+      </button>
+      <button class="nav-item" data-view="progress">
+        <svg viewBox="0 0 24 24"><path d="M3.5 18.5l6-6 4 4L22 8.9 20.6 7.5l-7.1 7.1-4-4L2 17l1.5 1.5z"/></svg>
+        <span>Progress</span>
+      </button>
+    </nav>
+
+    <div class="account-pill" id="accountPill" hidden>
+      <div class="account-avatar"></div>
+      <span class="account-email">—</span>
+      <button class="ghost-btn" id="signOutBtn" title="Sign out">
+        <svg viewBox="0 0 24 24"><path d="M10 17l1.4-1.4-2.6-2.6H20v-2H8.8l2.6-2.6L10 7l-5 5 5 5zM4 5h8V3H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8v-2H4V5z"/></svg>
+      </button>
+    </div>
+
+    <div class="sidebar-foot">
+      <div class="streak-pill" id="streakPill">
+        <svg viewBox="0 0 24 24"><path d="M13.5 .7S14 4 11 7C8.3 9.7 7 11.8 7 14a5 5 0 0 0 10 0c0-1-.3-2-.8-2.8.4.2.8.6 1.2 1 1 1.2 1.6 2.7 1.6 4.3a7 7 0 1 1-14 0C5 12 9 9.5 9 5c0-1 .2-1.9.5-2.7C10.9 3.6 12.4 2.5 13.5.7z"/></svg>
+        <span id="streakText">0 streak</span>
+      </div>
+      <button class="ghost-btn" id="themeBtn" title="Toggle theme">
+        <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- ============================ DASHBOARD ============================ -->
+    <section class="view is-active" data-view="dash">
+      <header class="page-head">
+        <div>
+          <h1>Dashboard</h1>
+          <p class="sub" id="dashSub">Pick up where you left off.</p>
+        </div>
+        <button class="primary-btn" data-jump="practice">
+          Start practicing
+          <svg viewBox="0 0 24 24"><path d="M5 12h12l-5-5 1.4-1.4L20.8 12l-7.4 7.4L12 18l5-5H5z"/></svg>
+        </button>
+      </header>
+
+      <div class="stat-row" id="statRow"></div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-head"><h2>Mastery by topic</h2></div>
+          <div class="bars" id="topicBars"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Difficulty split</h2></div>
+          <div class="bars" id="diffBars"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Jump into a topic</h2>
+          <span class="hint">Filtered practice set</span>
+        </div>
+        <div class="topic-grid" id="topicGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============================ PRACTICE ============================= -->
+    <section class="view" data-view="practice">
+      <header class="page-head">
+        <div>
+          <h1>Practice</h1>
+          <p class="sub" id="practiceSub">—</p>
+        </div>
+        <div class="head-actions">
+          <button class="ghost-btn wide" id="reshuffleBtn">
+            <svg viewBox="0 0 24 24"><path d="M12 6V3L8 7l4 4V8a4 4 0 1 1-4 4H6a6 6 0 1 0 6-6z"/></svg>
+            Reshuffle
+          </button>
+        </div>
+      </header>
+
+      <div class="filters" id="filters"></div>
+
+      <div class="q-stage" id="practiceStage"></div>
+    </section>
+
+    <!-- ============================= BROWSE ============================== -->
+    <section class="view" data-view="browse">
+      <header class="page-head">
+        <div>
+          <h1>Browse</h1>
+          <p class="sub" id="browseSub">Search the full bank.</p>
+        </div>
+      </header>
+
+      <div class="search-bar">
+        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+        <input id="searchInput" type="search" placeholder="Search problems, code, tags…" autocomplete="off">
+      </div>
+      <div class="filters" id="browseFilters"></div>
+      <div class="browse-list" id="browseList"></div>
+    </section>
+
+    <!-- ============================== EXAM =============================== -->
+    <section class="view" data-view="exam">
+      <header class="page-head">
+        <div>
+          <h1>Exam mode</h1>
+          <p class="sub">Timed set. No feedback until you finish.</p>
+        </div>
+        <div class="head-actions">
+          <div class="timer" id="examTimer" hidden>00:00</div>
+          <button class="ghost-btn wide" id="examQuitBtn" hidden>End exam</button>
+        </div>
+      </header>
+      <div id="examStage"></div>
+    </section>
+
+    <!-- ============================ PROGRESS ============================= -->
+    <section class="view" data-view="progress">
+      <header class="page-head">
+        <div>
+          <h1>Progress</h1>
+          <p class="sub">Everything is stored locally in your browser.</p>
+        </div>
+        <button class="ghost-btn wide danger" id="resetBtn">Reset all progress</button>
+      </header>
+      <div class="stat-row" id="progStatRow"></div>
+      <div class="panel">
+        <div class="panel-head"><h2>Per-topic accuracy</h2></div>
+        <div class="bars" id="progTopicBars"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Needs review</h2>
+          <span class="hint">Problems you have missed</span>
+        </div>
+        <div class="browse-list" id="reviewList"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Recent exams</h2></div>
+        <div class="exam-history" id="examHistory"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.47.10/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

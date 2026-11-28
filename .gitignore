@@ -1,0 +1,8 @@
+.DS_Store
+.env
+.env.*
+test-users.csv
+*.csv
+.claude/settings.local.json
+__pycache__/
+node_modules/
